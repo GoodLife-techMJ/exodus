@@ -3,6 +3,7 @@ import { Actor, DAY, DUSK2, G, MORN, P2, age, bg, carry, enter, fade, field, gli
 import { faceEveryone, israelites, labelAt, nameTag, procession, showName, skyHeight, tremble, vision, walkEveryone, walkTo } from './troupe.js';
 import { giveStaff } from './signs.js';
 import { seaShore } from './redsea.js';
+import { dancing, pool } from './covenant.js';
 
 const SEA_MORNING = { ...MORN, stars: 0, top: '#5c94cc', mid: '#e4d0bc', fog: '#ccd4d4', deep: '#1c5488', shallow: '#8cc4d0', hemiI: 1.15, keyI: 1.4 };
 const SEA_DAY = { ...DAY, top: '#4c94d8', mid: '#cce0e0', bot: '#fff0cc', fog: '#d8e0d0', deep: '#14588c', shallow: '#5cb4cc' };

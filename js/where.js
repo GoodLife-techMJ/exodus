@@ -29,4 +29,7 @@ export const WHERE = {
   '29-1': 'sinai', '29-2': 'sinai', '29-3': 'sinai', '29-3-1': 'sinai', '29-4': 'sinai', '29-5': 'sinai', '29-5-1': 'sinai',
   '30-1': 'arabia', '30-1-1': 'sinai', '30-2': 'wadi', '30-3': 'elim', '30-3-1': 'sinai', '30-4': 'hebron', '30-4-1': 'seir', '30-4-2': 'midian', '30-5-1': 'sinai',
   '31-1': 'sinai', '31-2': 'sinai', '31-2-1': 'paran', '31-2-2': 'canaan', '31-3': 'sinai',
+  '32-1': 'sinai', '32-1-1': 'horeb', '32-1-2': 'arabia', '32-2': 'sinai', '32-3': 'ridge', '32-3-1': 'sinai', '32-4': 'wadi', '32-4-1': 'seir', '32-5': 'sinai', '32-5-1': 'sinai',
+  '33-1': 'sinai', '33-1-1': 'horeb', '33-2': 'midian', '33-3': 'moabhills', '33-4': 'sinai',
+  '34-1': 'sinai', '34-2': 'sinai', '34-3': 'sinai', '34-3-1': 'canaan', '34-4': 'goshen', '34-4-1': 'wheat', '34-4-2': 'ridge', '34-5': 'sinai', '34-6': 'sinai', '34-6-1': 'midian',
 };

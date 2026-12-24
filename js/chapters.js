@@ -2,6 +2,7 @@
 import './cast.js';
 import './props.js';
 import './vessels.js';
+import './covenant.js';
 import * as text1 from './scripture01.js';
 import { SCENES as scenes1 } from './ch01.js';
 import * as text2 from './scripture02.js';
@@ -64,6 +65,12 @@ import * as text30 from './scripture30.js';
 import { SCENES as scenes30 } from './ch30.js';
 import * as text31 from './scripture31.js';
 import { SCENES as scenes31 } from './ch31.js';
+import * as text32 from './scripture32.js';
+import { SCENES as scenes32 } from './ch32.js';
+import * as text33 from './scripture33.js';
+import { SCENES as scenes33 } from './ch33.js';
+import * as text34 from './scripture34.js';
+import { SCENES as scenes34 } from './ch34.js';
 import { G, abortAll, bg, flash, tweenEnv } from './engine.js';
 import { S, wipeUI } from './story.js';
 import { BLUE, open } from './stagecraft.js';
@@ -102,6 +109,9 @@ export const CHAPTERS = [
   makeChapter(text29, scenes29),
   makeChapter(text30, scenes30),
   makeChapter(text31, scenes31),
+  makeChapter(text32, scenes32),
+  makeChapter(text33, scenes33),
+  makeChapter(text34, scenes34),
 ];
 export const chapter = number => CHAPTERS.find(item => item.num === number);
 

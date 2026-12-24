@@ -13,3 +13,5 @@ Object.assign(WHO, {
   nadab: { hair: 'black', band: '#a0c8f0' }, abihu: { hair: 'auburn', band: '#f0c860' }, eleazar: { hair: 'dark', nb: 1, band: '#9fe0a0' }, ithamar: { hair: 'brown', nb: 1, band: '#f0b0b8' }, bezalel: { hair: 'dark', band: '#f0c040' }, oholiab: { hair: 'auburn', band: '#80c8d8' },
   aaronRobed: { hair: 'turban', band: '#f0c040', vest: 2 }, nadabRobed: { hair: 'turban', nb: 1, band: '#d0c6ae', vest: 1 }, abihuRobed: { hair: 'turban', nb: 1, band: '#d0c6ae', vest: 1 }, eleazarRobed: { hair: 'turban', nb: 1, band: '#d0c6ae', vest: 1 }, ithamarRobed: { hair: 'turban', nb: 1, band: '#d0c6ae', vest: 1 },
 });
+// 摩西從西奈山下來，面皮發光；用帕子蒙上臉
+Object.assign(WHO, { mosesRadiant: { hair: 'grey', band: '#fff0b0', face: 'radiant' }, mosesVeiled: { hair: 'grey', band: '#f4e2a8', face: 'veiled' } });
