@@ -18,4 +18,8 @@ export const WHERE = {
   '18-1': 'midian', '18-1-1': 'horeb', '18-2-1': 'horeb', '18-3': 'horeb', '18-4': 'horeb', '18-4-1': 'midian',
   '19-1': 'arabia', '19-1-1': 'sinai', '19-2': 'sinai', '19-3': 'sinai', '19-3-1': 'sinai', '19-4': 'sinai', '19-5': 'sinai', '19-5-1': 'sinai', '19-5-2': 'sinai',
   '20-1': 'sinai', '20-2': 'sinai', '20-2-1': 'canaan', '20-3': 'canaan', '20-4': 'sinai', '20-5': 'sinai',
+  '21-1': 'sinai', '21-1-1': 'hebron', '21-3': 'bethel', '21-3-1': 'shechem', '21-3-2': 'machpelah', '21-4': 'salem', '21-5': 'dothan', '21-5-1': 'pasture',
+  '22-1': 'negevfield', '22-1-1': 'shechem', '22-1-2': 'fields', '22-2': 'adullam', '22-2-1': 'salem', '22-2-2': 'mizpah', '22-2-3': 'atad', '22-3': 'sinai', '22-4': 'ephrath', '22-5': 'upland',
+  '23-1': 'salem', '23-1-1': 'hunt', '23-1-2': 'salem', '23-2': 'gerar', '23-2-1': 'mamre', '23-3': 'jordan', '23-3-1': 'wheat', '23-3-2': 'autumn', '23-3-3': 'judea', '23-4': 'paran', '23-4-1': 'canaan', '23-5': 'ridge', '23-5-2': 'sinai',
+  '24-1': 'sinai', '24-1-1': 'sinai', '24-2': 'sinai', '24-2-1': 'sinai', '24-3': 'sinai', '24-3-1': 'sinai', '24-4': 'sinai', '24-5': 'sinai',
 };

@@ -2,7 +2,7 @@
 import { Actor, DAY, DUSK2, G, P, P2, R, age, bg, dustUp, enter, fade, field, figure, gather, glint, later, look, me, onUpdate, people, petals, plant, play, presence, release, rider, rig, say, setMood, spots, tally, title, toMarker, tween, tweenEnv, until, wait } from './kit.js';
 import { faceEveryone, israelites, nameTag, portraitScale, procession, showName, skyHeight, tremble, vision, walkEveryone, walkTo } from './troupe.js';
 import { departs, giveStaff } from './signs.js';
-import { cloudBank, footOfSinai } from './sinai.js';
+import { footOfSinai, summitOfSinai } from './sinai.js';
 
 const SINAI_DAY = { ...DAY, top: '#4484c8', mid: '#d8c8bc', bot: '#ffe8cc', fog: '#d0bcac' };
 const THIRD_MORNING = { top: '#1c2038', mid: '#4c4454', bot: '#8c6c60', fog: '#4c4450', hemi: '#a8a4c4', key: '#d8b8a8', hemiI: 0.86, keyI: 0.7, stars: 0 };
@@ -35,7 +35,7 @@ async function allTogether() {
 // ═════════ 三　山的四圍 ═════════
 async function boundsAroundTheMountain() {
   const sinai = footOfSinai({ ...SINAI_DAY }, { x: 14 }); setMood('hold'); tentsBelow([[-4, 1], [1.6, 2], [29, 1]]); bg(sinai.cloud.to(0.8, 0.05)); const moses = giveStaff(people([['moses', 13.6, -3.6, 'dim']], { sp: 2.6 })[0]), light = presence(sinai.summit.x, -9.6, 0.42, 12), crowd = israelites(9, 0.6, { spacing: 1.15, z: -0.4, spread: 1.2 }); moses.face('up'); faceEveryone(crowd, 'side'); bg(light.to(1, 0.1));
-  enter(5, 2.2, -6, 32, 3.6); await title(3); look(14, [6.2, 10, 8.6], { turn: 'up', ...UP }); await say(10, { hold: 0.7, hooks: { 0: () => { bg(light.to(1.5, 1.4)); play('light'); }, 1: () => play('step'), 3: () => bg(tally('', 1, 2, '天', 1)), 4: () => { age(); play('splash'); } } }); await say(11, { hold: 0.9, hooks: { 0: () => { age('第', 3, '天'); play('chime'); }, 2: () => age(), 3: () => { bg(light.to(2, 1.4)); play('light'); }, 4: () => { bg(sinai.quake(1.6, 0.14)); } } });
+  enter(5, 2.2, -6, 32, 3.6); await title(3); look(14, [6.2, 10, 8.6], { turn: 'up', ...UP }); await say(10, { hold: 0.7, hooks: { 0: () => { bg(light.to(1.5, 1.4)); play('light'); }, 1: () => play('step'), 3: () => bg(tally('自潔', 1, 2, '天', 1)), 4: () => { age(); play('splash'); } } }); await say(11, { hold: 0.9, hooks: { 0: () => { age('第', 3, '天'); play('chime'); }, 2: () => age(), 3: () => { bg(light.to(2, 1.4)); play('light'); }, 4: () => { bg(sinai.quake(1.6, 0.14)); } } });
   // 在山的四圍定界限
   release(1.4, [6.2, 10, 8.6]); const spots = [[7.6, 0.2], [11.4, 0.2], [15.2, 0.2], [19, 0.2], [22.8, 0.2]], sites = spots.map(([x, z]) => ({ p: { x, z: z + 1.2 }, post: new Actor('boundary', x, z, { scale: 0.95, birth: 0.001 }) })); let told = false;
   bg((async () => { await say(12, { hold: 0.8, hooks: { 1: () => play('chime'), 2: () => play('low'), 4: () => play('low'), 6: () => play('low') } }); await say(13, { hold: 0.9, hooks: { 3: () => play('low'), 5: () => play('horn'), 6: () => play('chime') } }); told = true; })()); await gather(sites, '在山的四圍定界限', ({ post }) => { bg(post.birth(0.5)); dustUp(post.p.x, post.p.z + 0.3, 12); play('thud'); }, 1.3); await until(() => told); await fade(1, 1.4);
@@ -54,15 +54,10 @@ async function morningOfTheThirdDay() {
 }
 
 // ═════════ 五　上山頂 ═════════
-// 山頂：岩石的平台，四面都是雲
-function summitOfSinai(environment = {}) {
-  field({ ...THIRD_MORNING, top: '#2c2438', mid: '#6c4850', bot: '#d08458', fog: '#5c4048', key: '#ffb480', hemiI: 0.98, keyI: 1, ...environment }, { x0: -34, w: 90, hill: 0, n: 0, fl: 0, cr: 0, sun: null, sky: 0, h: (x, z) => z < -4.4 - Math.sin(x * 0.7) * 0.5 || z > 6 ? -3 : 0.75 + (z < -3 && Math.sin(x * 1.3) > 0.4 ? 0.5 : 0) }); plant([[-7, -3.4, 'rock:1', 0.9], [21, -3.6, 'rock:1', 1], [26, -2.8, 'rock:1', 0.8]]);
-  const banks = [[-6, -8, 13], [6, -9.4, 16], [18, -8.4, 14], [29, -9, 13], [-14, -9, 12]].map(([x, z, width], index) => cloudBank(x, z, width, { seed: index })); onUpdate(dt => { banks.forEach((bank, index) => { bank.position.x += Math.sin(G.time * 0.2 + index * 2) * dt * 0.3; }); if (R() < dt * 9) P().emit({ x: rig.x + (R() - 0.5) * 20, y: 0.8 + R() * 5, z: -4 + R() * 4, vx: 0.4, vy: 0.8 + R(), life: 2.6, size: 0.06, color: R() < 0.6 ? '#ff9a40' : '#ffd890', bright: 1.5, sw: 0.6 }); });
-}
 async function upToTheSummit() {
   { const sinai = footOfSinai({ ...THIRD_MORNING, key: '#ff9c60', hemi: '#c49488', bot: '#c4644c' }, { x: 13 }); setMood('hold'); [sinai.cloud, sinai.smoke, sinai.fire].forEach(effect => bg(effect.to(1, 0.05))); bg(sinai.storm.to(0.5, 0.1)); const crowd = israelites(12, 5.4, { spacing: 1.2, z: 0.4, spread: 1.4 }), moses = giveStaff(people([['moses', 12.6, -1.4, 'dim']], { sp: 1.7 })[0]); faceEveryone([...crowd, moses], 'up'); enter(4.6, 2.4, -6, 28, 3.4); await title(5); look(12.6, [6.4, 10.4, 8.8], { turn: 'up', ...UP });
     await say(20, { hold: 2, hooks: { 0: () => { play('rumble'); play('light'); }, 1: () => bg(sinai.fire.to(1.15, 1)), 2: () => { play('horn'); play('rise'); }, 3: () => { bg(moses.go(13.2, -4.4).then(() => departs(moses, 0.8))); play('step'); } } }); await wait(1); await fade(1, 1.6); }
-  summitOfSinai(); setMood('light'); const moses = giveStaff(people([['moses', 9, -0.6, 'dim']], { sp: 2 })[0]), light = presence(13.4, -3.4, 0.6, 14); moses.face('pray'); bg(light.to(1.2, 0.1)); enter(4.4, 1.9, -4, 24, 3.4); me.a.mesh.visible = false; // 百姓不可上山，所以旅人不在山頂上
+  summitOfSinai({ ...THIRD_MORNING, top: '#2c2438', mid: '#6c4850', bot: '#d08458', fog: '#5c4048', key: '#ffb480', hemiI: 0.98, keyI: 1 }); setMood('light'); const moses = giveStaff(people([['moses', 9, -0.6, 'dim']], { sp: 2 })[0]), light = presence(13.4, -3.4, 0.6, 14); moses.face('pray'); bg(light.to(1.2, 0.1)); enter(4.4, 1.9, -4, 24, 3.4); me.a.mesh.visible = false; // 百姓不可上山，所以旅人不在山頂上
   look(11, [6, 9.8, 8.4], { d: 0.1, turn: 'side', up: [3.8, 3.3] }); await fade(0, 1.8);
   await say(21, { hold: 0.8, hooks: { 0: () => { bg(light.to(1.8, 1.4)); play('light'); }, 2: () => play('low'), 4: () => play('breath') } }); await say(22, { hold: 0.9, hooks: { 1: () => play('chime'), 2: () => { play('rumble'); bg(tween(1.6, t => rig.shake = 0.16 * Math.sin(t * Math.PI))); } } }); await say(23, { hold: 0.9, hooks: { 0: () => moses.face('side'), 1: () => play('breath'), 4: () => play('chime'), 6: () => play('harp') } });
   const pair = vision([['human:moses:down:dim', -0.9, 1.1], ['human:aaron:down:sky', 0.9, 1.1]], 11, skyHeight(6.4, 5)); await say(24, { hold: 1, hooks: { 0: () => { bg(light.to(2.2, 1)); play('light'); }, 2: () => { pair.show(0.3); play('chime'); }, 4: () => { pair.hide(1.4); play('low'); }, 7: () => play('rumble') } }); await say(25, { to: 0, hold: 1, keep: true, hooks: { 0: () => { bg(walkTo(moses, -6, -0.6, true)); play('step'); } } }); await fade(1, 1.4);

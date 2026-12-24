@@ -41,6 +41,14 @@ import * as text19 from './scripture19.js';
 import { SCENES as scenes19 } from './ch19.js';
 import * as text20 from './scripture20.js';
 import { SCENES as scenes20 } from './ch20.js';
+import * as text21 from './scripture21.js';
+import { SCENES as scenes21 } from './ch21.js';
+import * as text22 from './scripture22.js';
+import { SCENES as scenes22 } from './ch22.js';
+import * as text23 from './scripture23.js';
+import { SCENES as scenes23 } from './ch23.js';
+import * as text24 from './scripture24.js';
+import { SCENES as scenes24 } from './ch24.js';
 import { G, abortAll, bg, flash, tweenEnv } from './engine.js';
 import { S, wipeUI } from './story.js';
 import { BLUE, open } from './stagecraft.js';
@@ -68,6 +76,10 @@ export const CHAPTERS = [
   makeChapter(text18, scenes18),
   makeChapter(text19, scenes19),
   makeChapter(text20, scenes20),
+  makeChapter(text21, scenes21),
+  makeChapter(text22, scenes22),
+  makeChapter(text23, scenes23),
+  makeChapter(text24, scenes24),
 ];
 export const chapter = number => CHAPTERS.find(item => item.num === number);
 

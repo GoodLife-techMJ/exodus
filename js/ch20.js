@@ -1,8 +1,9 @@
 // 出埃及記第二十章：五幕。這一切的話 → 名與安息日 → 孝敬父母 → 遠遠地站立 → 土壇
-import { Actor, Beast, DAY, DUSK2, NIGHT2, P, age, bg, carry, enter, fade, field, fire, glint, glow, groundAt, lampB, later, line, look, me, onUpdate, people, petals, plant, play, presence, release, rig, say, setMood, title, toMarker, tween, tweenEnv, until, wait, work } from './kit.js';
+import { Actor, Beast, DAY, DUSK2, P, age, bg, carry, enter, fade, field, fire, glint, glow, groundAt, lampB, later, line, look, onUpdate, people, petals, plant, play, presence, release, rig, say, setMood, title, toMarker, tween, tweenEnv, until, wait, work } from './kit.js';
 import { faceEveryone, israelites, nameTag, showName, skyHeight, tremble, vision, walkTo } from './troupe.js';
 import { departs, giveStaff } from './signs.js';
 import { cloudBank, footOfSinai } from './sinai.js';
+import { insideTheDarkness } from './statutes.js';
 
 const BURNING_SKY = { top: '#1c2038', mid: '#4c4454', bot: '#c4644c', fog: '#4c4450', hemi: '#c49488', key: '#ff9c60', hemiI: 0.9, keyI: 0.8, stars: 0 };
 const UP = { up: [4.3, 3.6] };
@@ -63,9 +64,8 @@ async function standingFarOff() {
 
 // ═════════ 五　土壇 ═════════
 async function altarOfEarth() {
-  field({ ...NIGHT2, top: '#08080f', mid: '#141220', bot: '#2c2030', fog: '#120f1a', hemi: '#a8a0c0', hemiI: 0.72, keyI: 0.5, stars: 0, fogN: 14, fogF: 44 }, { x0: -34, w: 90, hill: 0.6, n: 30, fl: 0, cr: 0, sun: null, sky: 0 }); setMood('light'); [[-4, -6, 14], [6, -7.4, 16], [17, -6.4, 15], [27, -7, 14], [12, 4.6, 20]].forEach(([x, z, width], index) => cloudBank(x, z, width, { seed: index + 9, y: z > 0 ? -1.6 : 2.2, dark: '#07060c', pale: '#3a3044' }));
-  const moses = giveStaff(people([['moses', 8.6, -0.8, 'dim']], { sp: 2 })[0]), light = presence(14.2, -3.2, 0.6, 14), low = skyHeight(6.2, 4.8), centre = 11; moses.face('side'); bg(light.to(1, 0.1)); enter(5, 1.9, -4, 24, 3.4); me.a.mesh.visible = false; // 只有摩西挨近神所在的幽暗之中
-  look(centre, [6, 9.8, 8.4], { d: 0.1, turn: 'side', up: [3.8, 3.3] }); await title(5); await say(22, { hold: 1, hooks: { 0: () => { bg(light.to(1.8, 1.6)); play('light'); }, 3: () => play('rise'), 4: () => play('harp') } });
+  const { moses, light, centre } = insideTheDarkness(), low = skyHeight(6.2, 4.8); setMood('light');
+  await title(5); await say(22, { hold: 1, hooks: { 0: () => { bg(light.to(1.8, 1.6)); play('light'); }, 3: () => play('rise'), 4: () => play('harp') } });
   const idols = vision([['idol', -1.4, 1.3], ['gem:gold', 1.2, 1.2]], centre, low, '#ffd070'); await say(23, { hold: 1, hooks: { 0: () => { bg(idols[0].form(0.7)); play('low'); }, 1: () => bg(idols[0].fade(1)), 3: () => { bg(idols[1].form(0.6)); later(1.2, () => bg(idols[1].fade(1))); play('low'); } } });
   const offering = vision([['earthaltar', 0, 1.3], ['beast:ox', -3.4, 0.86], ['lamb', 3, 1.1]], centre, low); await say(24, { hold: 1.4, hooks: { 0: () => { bg(offering[0].form(0.9)); play('chime'); }, 1: () => { bg(offering[1].form(0.6)); bg(offering[2].form(0.6)); }, 2: () => { P().burst(30, (index, random) => ({ x: centre + (random() - 0.5) * 1.4, y: low + 2.2 + random() * 0.4, z: -3, vy: 1 + random() * 1.4, life: 1.6, size: 0.09, color: random() < 0.5 ? '#ff9a40' : '#ffd890', bright: 1.8 })); play('fire'); }, 3: () => { bg(light.to(2.4, 1.4)); play('light'); }, 5: () => { play('harp'); petals(24, centre, 14, ['#ffe2a0', '#fff6d8']); } } }); offering.hide(1.4);
   const stones = vision([['altar:2', -1.6, 0.9], ['flint', 2.6, 1.6]], centre, low); await say(25, { hold: 1.2, hooks: { 1: () => { bg(stones[0].form(0.9)); play('thud'); }, 2: () => { bg(stones[1].form(0.6)); play('clang'); }, 3: () => { bg(stones[1].fade(0.8)); play('low'); }, 4: () => play('breath') } }); await say(26, { hold: 2.6, hooks: { 0: () => { bg(stones[0].to(1.2, 1)); play('chime'); }, 1: () => play('low'), 3: () => { bg(stones[0].fade(2)); moses.face('bow'); bg(light.to(1.4, 2)); play('harp'); } } }); await fade(1, 2);
