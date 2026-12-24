@@ -9,6 +9,28 @@ import * as text3 from './scripture03.js';
 import { SCENES as scenes3 } from './ch03.js';
 import * as text4 from './scripture04.js';
 import { SCENES as scenes4 } from './ch04.js';
+import * as text5 from './scripture05.js';
+import { SCENES as scenes5 } from './ch05.js';
+import * as text6 from './scripture06.js';
+import { SCENES as scenes6 } from './ch06.js';
+import * as text7 from './scripture07.js';
+import { SCENES as scenes7 } from './ch07.js';
+import * as text8 from './scripture08.js';
+import { SCENES as scenes8 } from './ch08.js';
+import * as text9 from './scripture09.js';
+import { SCENES as scenes9 } from './ch09.js';
+import * as text10 from './scripture10.js';
+import { SCENES as scenes10 } from './ch10.js';
+import * as text11 from './scripture11.js';
+import { SCENES as scenes11 } from './ch11.js';
+import * as text12 from './scripture12.js';
+import { SCENES as scenes12 } from './ch12.js';
+import * as text13 from './scripture13.js';
+import { SCENES as scenes13 } from './ch13.js';
+import * as text14 from './scripture14.js';
+import { SCENES as scenes14 } from './ch14.js';
+import * as text15 from './scripture15.js';
+import { SCENES as scenes15 } from './ch15.js';
 import { G, abortAll, bg, flash, tweenEnv } from './engine.js';
 import { S, wipeUI } from './story.js';
 import { BLUE, open } from './stagecraft.js';
@@ -20,6 +42,17 @@ export const CHAPTERS = [
   makeChapter(text2, scenes2),
   makeChapter(text3, scenes3),
   makeChapter(text4, scenes4),
+  makeChapter(text5, scenes5),
+  makeChapter(text6, scenes6),
+  makeChapter(text7, scenes7),
+  makeChapter(text8, scenes8),
+  makeChapter(text9, scenes9),
+  makeChapter(text10, scenes10),
+  makeChapter(text11, scenes11),
+  makeChapter(text12, scenes12),
+  makeChapter(text13, scenes13),
+  makeChapter(text14, scenes14),
+  makeChapter(text15, scenes15),
 ];
 export const chapter = number => CHAPTERS.find(item => item.num === number);
 

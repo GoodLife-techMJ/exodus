@@ -111,6 +111,9 @@ export const PLACES = {
   nile: { g: null, floor: null, far: [L('nileA', -96, -3, 3.4, 0.26)], cl: 'c', mul: {} },
   arabia: { g: 'red', hill: 1, floor: 'dirt', far: [L('redB', -108, -7, 4.4, 0.34), L('redA', -78, -7, 3.4, 0.1)], cl: 'b', tree: { olive: 'veg:acacia', palm: 'tree:palm' }, bush: 'broom', rock: 'red', mul: { mid: [1.06, 0.9, 0.86], bot: [1.06, 0.92, 0.8] } },
   // ── 出埃及記新增的地方 ──
+  redsea: { g: 'negev', hill: 0, floor: 'dirt', far: [L('sinaiB', -112, -4, 4.4, 0.4)], cl: 'c', rock: 'red', bush: 'broom', tree: { olive: 'veg:tamarisk', fig: 'veg:tamarisk' } },
+  seabed: { g: 'judea', hill: 0, floor: 'dirt', far: [], cl: 'c', rock: 'lime', mul: { top: [0.8, 0.92, 1.16], mid: [0.84, 0.94, 1.1] } },
+  elim: { g: 'marsh', hill: 0.3, floor: 'grass', far: [L('duneB', -106, -5, 3.6, 0.34), L('palmA', -72, -3, 2.6, 0.12)], cl: 'puff', rock: 'red', bush: 'broom' },
   buildsite: { g: 'steppe', hill: 0.15, floor: 'steppe', far: [L('nileA', -104, -3, 3.6, 0.3), L('storeA', -70, -4, 2.6, 0.16)], cl: 'c', rock: 'lime', bush: 'thistle', tree: { olive: 'tree:palm', fig: 'veg:acacia' }, mul: { top: [0.9, 0.96, 1.02], mid: [1.06, 0.96, 0.84], bot: [1.08, 0.94, 0.72], fog: [1.06, 0.95, 0.78] } },
   midian: { g: 'negev', hill: 1.1, floor: 'dirt', far: [L('sinaiB', -112, -6, 4.6, 0.34), L('sinaiA', -76, -6, 2.4, 0.14)], cl: 'c', rock: 'red', bush: 'broom', tree: { olive: 'veg:acacia', fig: 'veg:acacia', palm: 'tree:palm' }, mul: { top: [0.88, 0.96, 1.08], mid: [1.04, 0.94, 0.86], bot: [1.08, 0.92, 0.72] } },
   horeb: { g: 'red', hill: 1.6, floor: 'dirt', far: [L('sinaiB', -112, -8, 5.6, 0.26), L('horebA', -78, -9, 4.6, 0.08)], cl: 'b', rock: 'red', bush: 'thistle', tree: { olive: 'veg:acacia', fig: 'veg:tamarisk' }, mul: { top: [0.82, 0.88, 1.12], mid: [1.06, 0.88, 0.86], bot: [1.1, 0.86, 0.7], fog: [1.04, 0.88, 0.82] } },

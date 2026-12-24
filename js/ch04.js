@@ -1,8 +1,8 @@
 // 出埃及記第四章：五幕。你手裡是甚麼 → 口才 → 回埃及去 → 住宿的地方 → 亞倫
-import { Actor, Beast, DUSK2, GOLD, MORN, NIGHT2, P, R, bg, carry, enter, fade, field, figure, fire, flocks, fly, glint, glow, groundAt, later, look, onUpdate, people, petals, plant, play, presence, release, rig, say, setMood, sunTo, talk, title, toMarker, tween, tweenEnv, until, wait } from './kit.js';
+import { Actor, Beast, DUSK2, GOLD, MORN, NIGHT2, P, R, bg, carry, enter, fade, field, figure, fire, flocks, glint, glow, later, look, people, petals, plant, play, presence, release, rig, say, setMood, sunTo, talk, title, toMarker, tween, tweenEnv, until, wait } from './kit.js';
 import { GREEN_DAY } from './egypt.js';
 import { faceEveryone, israelites, nameTag, portraitScale, showName, skyHeight, tremble, walkEveryone, walkTo } from './troupe.js';
-import { burningBush } from './signs.js';
+import { burningBush, takeSnake, throwStaff } from './signs.js';
 
 const BUSH_X = 14, HOREB_LIGHT = { ...DUSK2, top: '#2c3468', mid: '#8c5c74', bot: '#e89c74', fog: '#94687c', hemiI: 1, keyI: 1 };
 function horeb(environment = HOREB_LIGHT, { sun = [-0.3, 0.1], bushStrength = 1 } = {}) {
@@ -10,10 +10,6 @@ function horeb(environment = HOREB_LIGHT, { sun = [-0.3, 0.1], bushStrength = 1 
   if (!bushStrength) return null; const bush = burningBush(BUSH_X, -2.9, { scale: 1.05 }), light = presence(BUSH_X, -3.4, 0.4, 7); bg(bush.to(bushStrength, 0.1)); bg(light.to(0.8, 0.1)); return { bush, light };
 }
 const mosesAt = (x, z = -0.9, faceLeft = false) => { const moses = people([['moses', x, z, 'dim']], { sp: 2.4 })[0]; moses.face('side', faceLeft); moses.holdStaff = () => { moses.staff = carry('staff', moses, 0.42, 0.1, { scale: 0.8, sink: 0 }); return moses.staff; }; return moses; };
-
-// 三個神蹟：杖變作蛇、手變白、水變作血。摩西看見一次，亞倫在百姓面前又行一次
-async function throwStaff(person, snakeX) { person.staff.off(); const staff = person.staff; await fly(staff, () => [snakeX, groundAt(snakeX, 0.2) - 0.3, 0.2], 0.6, 1.2); staff.remove(); play('thud'); const snake = new Actor('snake:crawl', snakeX, 0.2, { anim: true, fps: 7, birth: 0.2, edge: '#a8f0a0' }); bg(snake.birth(0.5)); let direction = 1; onUpdate(dt => { snake.frame(dt); if (!snake.held) { snake.p.x += dt * 0.5 * direction; if (Math.abs(snake.p.x - snakeX) > 1) direction = snakeX > snake.p.x ? 1 : -1; snake.flip = direction < 0; } }); person.snake = snake; }
-async function takeSnake(person) { const { snake } = person; snake.held = true; await tween(0.8, t => { snake.p.y = groundAt(snake.p.x, 0.2) + t * 0.8; snake.u.uBirth.value = Math.max(0.001, 1 - t); }); snake.remove(); person.holdStaff(); glint(person.p.x + 0.5, person.p.y + 1.4, person.p.z + 0.3, '#ffe2a0', 16); play('chime'); }
 
 // ═════════ 一　你手裡是甚麼 ═════════
 async function whatIsInYourHand() {

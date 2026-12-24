@@ -1,7 +1,7 @@
 // 出埃及記第一章・FHL和合本（信望愛站 bible.fhl.net，version=unv）。「|」是朗讀時的斷句，也是可以換行的位置
 export const CHAPTER = { book: '出埃及記', num: 1, cn: '第一章', title: '苦工', end: '只是越發苦害他們，他們越發多起來。', note: '比東和蘭塞是兩座積貨城的名字，城的樣子是想像的。', fin: { top: '#2c3a78', mid: '#a8788c', bot: '#ffb884', fog: '#a88c88', hemi: '#ffe0d0', ground: '#6a5448', key: '#ffc898', glow: '#ffd8a0', hemiI: 1.1, keyI: 1.4, stars: 0.3, dof: 0.3, fogN: 28, fogF: 150, vig: 0.5, rays: 0 } };
 export const VERSES = [
-  '以色列的眾子，|各帶家眷，|和雅各|一同來到埃及。|他們的名字|記在下面。',
+  '以色列的眾子，|各帶家眷，|和雅各一同來到埃及。|他們的名字|記在下面。',
   '有流便、|西緬、|利未、|猶大、',
   '以薩迦、|西布倫、|便雅憫、',
   '但、|拿弗他利、|迦得、|亞設。',

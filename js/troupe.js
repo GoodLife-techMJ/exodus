@@ -1,5 +1,5 @@
 // 人群的調度：叫名字、走位、整排的動作。每一章都會用到
-import { P, P2, R, above, bg, later, people, talk, tween, wait } from './kit.js';
+import { Beast, P, P2, R, above, bg, carry, herd, later, onUpdate, people, rig, talk, tween, wait } from './kit.js';
 
 export const showName = (tag, seconds = 2) => { tag.on = true; later(seconds, () => tag.on = false); };
 export const nameTag = (person, name, height = 2.35) => talk(name, above(person.p, height));
@@ -20,4 +20,14 @@ export function israelites(count, startX, { spacing = 1, z = -1.2, spread = 0.9,
   const pool = adultsOnly ? ISRAELITES.filter(entry => !entry[2]) : ISRAELITES;
   const crowd = people(Array.from({ length: count }, (_, index) => { const [kind, garb, scale = 1] = pool[(index + offset) % pool.length]; return [kind, startX + index * spacing, z - (index * 0.618 % 1) * spread, garb, scale]; }), { sp: speed, ...(hidden ? { birth: 0.001 } : {}) });
   crowd.appear = (seconds = 0.7, delay = 0.12) => crowd.forEach((person, index) => later(index * delay, () => bg(person.a.birth(seconds)))); return crowd;
+}
+
+// 走不完的隊伍：人和牲畜從左邊走到右邊，走出畫面的又從左邊接上，跟著鏡頭走
+// loads 是肩上、手裡的東西；.halt() 停下來
+export function procession(count, { speed = 1.5, width = 24, z = -1.2, spread = 1.8, animals = [], loads = [], offset = 0, adultsOnly = false } = {}) {
+  const startX = rig.x - width / 2, crowd = israelites(count, startX, { spacing: width / count, z, spread, speed, offset, adultsOnly }), herd = animals.map((kind, index) => new Beast(kind, startX + (index + 0.5) * width / animals.length, z + 1.1 - (index % 2) * 0.5 - (index % 3 === 2 ? spread + 1 : 0), { sp: speed }));
+  crowd.forEach((person, index) => { const load = loads[index % (loads.length || 1)]; if (load) person.load = carry(load.art, person, load.dx ?? -0.12, load.dy ?? 1.28, { scale: load.scale ?? 0.6, sink: 0 }); });
+  const march = { crowd, herd, walking: true, halt(pose = 'down') { march.walking = false; crowd.forEach(person => { person.to = null; person.face(pose); }); herd.forEach(animal => { animal.to = null; }); } };
+  const wrap = position => { const over = position.x - (rig.x + width / 2 + 1); if (over > 0) position.x -= width + 2; };
+  onUpdate(() => { if (!march.walking) return; crowd.forEach(person => { wrap(person.p); person.rest = ['side', false]; person.to = { x: person.p.x + 4, z: person.p.z }; }); herd.forEach(animal => { wrap(animal.p); animal.to = [animal.p.x + 4, animal.p.z]; }); }); return march;
 }
