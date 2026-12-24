@@ -7,7 +7,9 @@ export const S = { god: '上帝', heard: {}, ch: null, skip: 0, showing: 0, day:
 // 經文檔裡用一個全形空格標出「神」指的是上帝（信望愛站的寫法）；別神、神像、神蹟都不會被換掉
 export const GOD_MARK = '\u3000神';
 export const godText = text => text.replaceAll(GOD_MARK, S.god);
-export const refText = n => `${S.ch.book} ${S.ch.num}:${n}`;
+// 有的地方兩節併成一節（38:14-15），標示和「聽過」都把兩節算在一起
+export const verseLabel = (n, ch = S.ch) => ch.merged?.[n] ? `${n}-${ch.merged[n]}` : `${n}`;
+export const refText = n => `${S.ch.book} ${S.ch.num}:${verseLabel(n)}`;
 export const heardOf = c => S.heard[c] ||= new Set();
 export const verseText = (n, ch = S.ch) => godText(ch.verses[n - 1].replaceAll('|', ''));
 
@@ -39,7 +41,7 @@ export async function say(n, { hooks = {}, from = 0, to = 99, hold = 1.5, keep =
     await until(() => { const t = G.time - t0; if (S.skip !== sk && t > 0.15) { hush(); return true; } if (voiced && !sp.err) return (sp.done && t > est * 0.45) || t > est * 2.4 + 1.5; return t > est; });
     if (hooks['after' + i]) await hooks['after' + i]();
   }
-  if (last === ph.length - 1) { heardOf(S.ch.num).add(n); S.onHeard?.(); }
+  if (last === ph.length - 1) { const got = heardOf(S.ch.num); got.add(n); if (S.ch.merged?.[n]) got.add(S.ch.merged[n]); S.onHeard?.(); }
   const sk = S.skip, t0 = G.time; await until(() => G.time - t0 > hold || S.skip !== sk);
   if (!keep) { box.classList.add('out'); await wait(0.5); if (cur === n) clearVerse(); }
 }

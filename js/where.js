@@ -32,4 +32,10 @@ export const WHERE = {
   '32-1': 'sinai', '32-1-1': 'horeb', '32-1-2': 'arabia', '32-2': 'sinai', '32-3': 'ridge', '32-3-1': 'sinai', '32-4': 'wadi', '32-4-1': 'seir', '32-5': 'sinai', '32-5-1': 'sinai',
   '33-1': 'sinai', '33-1-1': 'horeb', '33-2': 'midian', '33-3': 'moabhills', '33-4': 'sinai',
   '34-1': 'sinai', '34-2': 'sinai', '34-3': 'sinai', '34-3-1': 'canaan', '34-4': 'goshen', '34-4-1': 'wheat', '34-4-2': 'ridge', '34-5': 'sinai', '34-6': 'sinai', '34-6-1': 'midian',
+  '35-1': 'sinai', '35-2': 'arabia', '35-3': 'midian', '35-3-2': 'sinai', '35-4': 'horeb',
+  '36-1': 'sinai', '36-1-1': 'midian', '36-1-2': 'paran', '36-2-1': 'horeb', '36-2-2': 'seir', '36-3': 'wadi', '36-4': 'shur',
+  '37-1': 'sinai', '37-2': 'horeb', '37-4': 'elim', '37-4-1': 'midian',
+  '38-1': 'sinai', '38-1-1': 'horeb', '38-2': 'arabia', '38-2-1': 'midian', '38-2-2': 'horeb', '38-2-3': 'sinai', '38-3': 'sinai', '38-3-1': 'horeb', '38-3-2': 'wadi', '38-3-3': 'arabia',
+  '39-2': 'midian', '39-3': 'elim', '39-4': 'horeb',
+  '40-1': 'sinai', '40-2': 'horeb', '40-2-1': 'sinai', '40-3': 'horeb', '40-3-1': 'midian', '40-3-2': 'sinai', '40-4': 'sinai', '40-4-1': 'horeb', '40-4-2': 'paran', '40-4-3': 'sinai',
 };

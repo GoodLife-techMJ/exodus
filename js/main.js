@@ -2,7 +2,7 @@
 import { G, bg, initRenderer, step, render, resize, setQuality, quality, env, rig, scene, camera, renderer, refl } from './engine.js';
 import { makeSky, makeParticles, worldTick, setGlyphs, refs } from './world.js';
 import { bindInput, input, me } from './hero.js';
-import { S, verseText, godText, heardOf, measure } from './story.js';
+import { S, verseText, verseLabel, godText, heardOf, measure } from './story.js';
 import { unlock, sound, setSound, hush, musicTick, canSpeak } from './audio.js';
 import { CHAPTERS, chapter, playFrom } from './chapters.js';
 import { openingScene, leave } from './opening.js';
@@ -54,7 +54,7 @@ function drawBook() {
   $('tabs').replaceChildren(...CHAPTERS.map(c => { const b = document.createElement('button'); b.textContent = c.cn; b.setAttribute('aria-pressed', c.num === tab); b.onclick = () => { tab = c.num; drawBook(); $('list').scrollTop = 0; }; return b; })); $('tabs').children[tab - 1].scrollIntoView?.({ inline: 'center', block: 'nearest' });
   for (const d of ch.parts) {
     const h = document.createElement('header'), t = document.createElement('h3'), b = document.createElement('button'); t.textContent = `${d.cn}　${godText(d.name)}`; b.textContent = '從這裡開始'; b.onclick = () => start(tab, d.n); h.append(t, b); L.append(h);
-    for (let n = d.verses[0]; n <= d.verses[1]; n++) { const p = document.createElement('p'), s = document.createElement('sup'); s.textContent = n; p.append(s, verseText(n, ch)); if (!got.has(n)) p.className = 'dim'; L.append(p); }
+    for (let n = d.verses[0]; n <= d.verses[1]; n++) { if (!ch.verses[n - 1]) continue; const p = document.createElement('p'), s = document.createElement('sup'); s.textContent = verseLabel(n, ch); p.append(s, verseText(n, ch)); if (!got.has(n)) p.className = 'dim'; L.append(p); }
   }
   if (ch.note) { const q = document.createElement('small'); q.textContent = godText(ch.note); L.append(q); }
   const c = document.createElement('small'); c.textContent = '經文：FHL和合本，取自信望愛站 bible.fhl.net。字型：俐方體 11 號、思源宋體。'; L.append(c);

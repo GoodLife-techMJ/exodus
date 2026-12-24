@@ -116,3 +116,6 @@ export function standingCourt(centre, gate, { withFurniture = true, covers = tru
   const tent = buildTabernacle(centre, gate - 50 * CUBIT, { turn: Math.PI / 2 }).stand(), court = buildCourt(tent).stand(); tent.screen.set(1); tent.veil.set(1); const places = { altar: tent.at(-28), laver: tent.at(-10), door: tent.at(-2) }; if (!covers) [tent.goathair, tent.ramskins, tent.sealskins].flat().forEach(sheet => sheet.set(0));
   const altar = withFurniture ? tent.furnish('bronzealtar:4', -28, 0, { size: 0.5 }) : null, laver = withFurniture ? tent.furnish('laver:3', -10, 0, { size: 0.46 }) : null; [altar, laver].forEach(piece => { if (piece) piece.u.uBirth.value = 1; }); return { tent, court, altar, laver, places };
 }
+
+// 給造會幕的那幾章用的零件
+export { Pieces, block as buildingBlock, cloth as hangingSheet, surface as buildingSurface };
