@@ -1,6 +1,5 @@
 // 人群的調度：叫名字、走位、整排的動作。每一章都會用到
 import { Beast, P, P2, R, above, bg, carry, figure, herd, later, onUpdate, people, rig, talk, tween, wait } from './kit.js';
-import { pool } from './covenant.js';
 
 export const showName = (tag, seconds = 2) => { tag.on = true; later(seconds, () => tag.on = false); };
 export const nameTag = (person, name, height = 2.35) => talk(name, above(person.p, height));
