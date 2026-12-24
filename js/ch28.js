@@ -4,7 +4,7 @@ import { labelAt, nameTag, showName, skyHeight } from './troupe.js';
 import { footOfSinai } from './sinai.js';
 import { buildTabernacle } from './tabernacle.js';
 import { asYouWalk, assembly, dimension, overlook, patternGround } from './pattern.js';
-import { SONS, courtFromSide, priesthood, ringing, robe } from './priests.js';
+import { PRIEST_SONS, courtFromSide, priesthood, ringing, robe } from './priests.js';
 
 const CAMP_NOON = { ...DAY, top: '#3c7cc8', mid: '#c8d0cc', bot: '#fff0cc', fog: '#ccc8b8' };
 const FACING = { turn: 'side', up: [3.7, 3.1] };
@@ -15,7 +15,7 @@ const lying = (art, positions, scale = 1) => positions.map(([x, z], index) => { 
 // ═════════ 一　有智慧的人 ═════════
 async function wiseHearted() {
   // 亞倫和四個兒子
-  footOfSinai({ ...CAMP_NOON }, { x: 27 }); setMood('hold'); [[-6, 1], [0, 2], [22, 1], [36, 2]].forEach(([x, kind]) => new Actor('tent:' + kind, x, -4.6, { scale: 0.9 })); const family = priesthood(17, { z: -0.8, spacing: P2() ? 1.7 : 2 }), names = family.all.map((person, index) => nameTag(person, ['亞倫', ...SONS.map(([, , name]) => name)][index], 2.2 + (P2() && index % 2 ? 0.6 : 0))); enter(-2, 2.3, -8, 30, 3.6); await title(1); await toMarker(6, 2.3, '等亞倫一家過來', { color: '#ffd8a0' }); const centre = P2() ? 9.6 : 10.6; look(centre, [5.9, 9.6, 8.2], { turn: 'side', up: [3.7, 3.1] });
+  footOfSinai({ ...CAMP_NOON }, { x: 27 }); setMood('hold'); [[-6, 1], [0, 2], [22, 1], [36, 2]].forEach(([x, kind]) => new Actor('tent:' + kind, x, -4.6, { scale: 0.9 })); const family = priesthood(17, { z: -0.8, spacing: P2() ? 1.7 : 2 }), names = family.all.map((person, index) => nameTag(person, ['亞倫', ...PRIEST_SONS.map(([, , name]) => name)][index], 2.2 + (P2() && index % 2 ? 0.6 : 0))); enter(-2, 2.3, -8, 30, 3.6); await title(1); await toMarker(6, 2.3, '等亞倫一家過來', { color: '#ffd8a0' }); const centre = P2() ? 9.6 : 10.6; look(centre, [5.9, 9.6, 8.2], { turn: 'side', up: [3.7, 3.1] });
   const called = index => () => { showName(names[index], 5); play('chime'); }; await say(1, { hold: 1.4, hooks: { 0: () => play('step'), 1: () => { bg(family.move(centre - (P2() ? 2.4 : 2.8), -0.8, true)); called(0)(); }, 3: called(1), 4: called(2), 5: called(3), 6: called(4), 7: () => play('step'), 8: () => { family.face('down'); play('harp'); } } });
   const splendour = figure('priest:7', centre, skyHeight(4.6, 3.1), -3.4, { k: P2() ? 0.62 : 0.7, color: '#ffe2a0' }); await say(2, { hold: 2.2, hooks: { 0: () => family.face('up'), 1: () => { bg(splendour.form(1.4)); play('light'); }, 2: () => { glint(centre, 6, -3, '#ffe2a0', 40); play('star'); }, 3: () => { petals(18, centre, 13, ['#ffe2a0', '#fff6d8', '#a8c8ff']); play('harp'); } } }); await fade(1, 1.4);
   // 做工的帳棚

@@ -4,9 +4,9 @@ import { walkTo } from './troupe.js';
 import { buildCourt, buildTabernacle } from './tabernacle.js';
 
 // ── 亞倫和他四個兒子（照出生的次序：拿答、亞比戶、以利亞撒、以他瑪）──
-export const SONS = [['nadab', 'teal', '拿答'], ['abihu', 'clay', '亞比戶'], ['eleazar', 'moss', '以利亞撒'], ['ithamar', 'ochre', '以他瑪']];
+export const PRIEST_SONS = [['nadab', 'teal', '拿答'], ['abihu', 'clay', '亞比戶'], ['eleazar', 'moss', '以利亞撒'], ['ithamar', 'ochre', '以他瑪']];
 export function priesthood(x, { z = -1, spacing = 1.1, robed = false, speed = 2.2, stagger = 0.4 } = {}) {
-  const dressed = kind => robed ? kind + 'Robed' : kind, [aaron, ...sons] = people([[dressed('aaron'), x, z, robed ? 'azure' : 'sky'], ...SONS.map(([kind, garb], index) => [dressed(kind), x + (index + 1) * spacing, z - (index % 2 ? 0 : stagger), robed ? 'linen' : garb])], { sp: speed }); const all = [aaron, ...sons];
+  const dressed = kind => robed ? kind + 'Robed' : kind, [aaron, ...sons] = people([[dressed('aaron'), x, z, robed ? 'azure' : 'sky'], ...PRIEST_SONS.map(([kind, garb], index) => [dressed(kind), x + (index + 1) * spacing, z - (index % 2 ? 0 : stagger), robed ? 'linen' : garb])], { sp: speed }); const all = [aaron, ...sons];
   return { aaron, sons, all, face: (pose, left = false) => all.forEach(person => person.face(pose, left)), move: (toX, toZ = z, left = false) => Promise.all(all.map((person, index) => walkTo(person, toX + index * spacing, toZ - (index % 2 ? 0 : stagger * (index > 0)), left))) };
 }
 // 穿上聖衣：換成穿好的樣子
