@@ -1,5 +1,5 @@
 // 記號：火柱、雲柱、燒不壞的荊棘、分開的海。出埃及記裡反覆出現的畫面都放在這裡
-import { Actor, NOISE, P, R, T, bg, carry, clamp, env, fire, fly, glint, glow, groundAt, lampA, lerp, onUpdate, play, shared, stage, tween, warm } from './kit.js';
+import { Actor, NOISE, P, R, T, bg, carry, clamp, env, fire, fly, glint, glow, groundAt, lampA, lerp, onUpdate, play, shared, stage, tween, vanish, warm } from './kit.js';
 
 const VERTEX = 'varying vec2 vUv;varying vec3 vWorld;varying float vDepth;void main(){vUv=uv;vec4 w=modelMatrix*vec4(position,1.);vWorld=w.xyz;vec4 v=viewMatrix*w;vDepth=-v.z;gl_Position=projectionMatrix*v;}';
 const FOG = 'float fogAmount=smoothstep(fogNear,fogFar,vDepth);';
@@ -8,14 +8,14 @@ const keepFog = uniforms => onUpdate(() => { uniforms.fogColour.value = env.fog;
 
 // ── 日間的雲柱、夜間的火柱 ──
 // kind: 'fire' | 'cloud'；strength 0 → 1；morph(目標, 秒) 可以從雲慢慢變成火（0 = 雲，1 = 火）
-export function pillar(x, z, { width = 3.4, height = 16, y = 0, heat = 1 } = {}) {
-  const uniforms = { uTime: shared.uTime, strength: { value: 0 }, heat: { value: heat }, texels: { value: new T.Vector2(Math.round(width * 12), Math.round(height * 12)) }, ...fogUniforms() };
-  const material = new T.ShaderMaterial({ uniforms, transparent: true, depthWrite: false, vertexShader: VERTEX, fragmentShader: `varying vec2 vUv;varying float vDepth;uniform float uTime,strength,heat,fogNear,fogFar;uniform vec2 texels;uniform vec3 fogColour;${NOISE}
+export function pillar(x, z, { width = 3.4, height = 16, y = 0, heat = 1, shade = 1 } = {}) {
+  const uniforms = { uTime: shared.uTime, strength: { value: 0 }, heat: { value: heat }, shade: { value: shade }, texels: { value: new T.Vector2(Math.round(width * 12), Math.round(height * 12)) }, ...fogUniforms() };
+  const material = new T.ShaderMaterial({ uniforms, transparent: true, depthWrite: false, vertexShader: VERTEX, fragmentShader: `varying vec2 vUv;varying float vDepth;uniform float uTime,strength,heat,shade,fogNear,fogFar;uniform vec2 texels;uniform vec3 fogColour;${NOISE}
     void main(){vec2 cell=floor(vUv*texels)/texels;float across=(cell.x-.5)*2.;float sway=(vn(vec2(cell.y*3.4,uTime*.55))-.5)*.34;float d=abs(across+sway);
       float rise=mix(.35,1.5,heat);float n=vn(vec2(cell.x*7.,cell.y*texels.y/texels.x*7.-uTime*rise*2.2))*.62+vn(vec2(cell.x*15.,cell.y*texels.y/texels.x*15.-uTime*rise*3.6))*.38;
       float body=(1.-smoothstep(.34,.92,d+(1.-n)*.36))*smoothstep(1.,.62,cell.y+n*.12)*smoothstep(-.02,.03,cell.y);float hot=clamp(body*1.12*(.46+n*.78)-d*.36,0.,1.);
       vec3 flame=hot<.3?vec3(.52,.13,.05):hot<.52?vec3(.84,.31,.08):hot<.78?vec3(.96,.55,.16):vec3(1.,.8,.42);vec3 cloud=mix(vec3(.55,.60,.70),vec3(1.,.99,.95),floor((n*.8+.35-across*.22)*5.)/5.);
-      float a=mix(step(.16,body)*.94,step(.2,hot),heat)*strength;if(a<.02)discard;${FOG}vec3 c=mix(cloud,flame,heat);gl_FragColor=vec4(mix(c,fogColour,fogAmount*mix(.55,.2,heat)),a);}` });
+      float a=mix(step(.16,body)*.94,step(.2,hot),heat)*strength;if(a<.02)discard;${FOG}vec3 c=mix(cloud*shade,flame,heat);gl_FragColor=vec4(mix(c,fogColour,fogAmount*mix(.55,.2,heat)),a);}` });
   const mesh = new T.Mesh(new T.PlaneGeometry(width, height), material); mesh.position.set(x, y + height / 2, z); mesh.renderOrder = 4; stage.add(mesh); keepFog(uniforms);
   const column = { p: mesh.position, mesh, uniforms, k: 0, heat }; column.to = (value, seconds = 2) => { const from = column.k; return tween(seconds, t => uniforms.strength.value = column.k = lerp(from, value, t)); };
   column.morph = (value, seconds = 2) => { const from = uniforms.heat.value; return tween(seconds, t => uniforms.heat.value = column.heat = lerp(from, value, t)); };
@@ -70,6 +70,8 @@ export function burningBush(x, z, { scale = 1 } = {}) {
 
 // ── 杖變作蛇，又變回杖 ──（person.staff 是手裡的杖，person.holdStaff() 再拿起一根）
 export const giveStaff = person => { person.holdStaff = () => { person.staff = carry('staff', person, 0.42, 0.1, { scale: 0.8, sink: 0 }); return person.staff; }; person.holdStaff(); return person; };
+// 走進帳棚、雲裡：人和手裡的杖一起不見
+export const departs = (person, seconds = 0.8) => { const { staff } = person; if (staff) { staff.off(); bg(vanish({ a: staff }, seconds)); } return vanish(person, seconds); };
 export async function throwStaff(person, snakeX) {
   person.staff.off(); const staff = person.staff; await fly(staff, () => [snakeX, groundAt(snakeX, 0.2) - 0.3, 0.2], 0.6, 1.2); staff.remove(); play('thud'); const snake = new Actor('snake:crawl', snakeX, 0.2, { anim: true, fps: 7, birth: 0.2, edge: '#a8f0a0' }); bg(snake.birth(0.5)); let direction = 1; onUpdate(dt => { snake.frame(dt); if (!snake.held) { snake.p.x += dt * 0.5 * direction; if (Math.abs(snake.p.x - snakeX) > 1) direction = snakeX > snake.p.x ? 1 : -1; snake.flip = direction < 0; } }); person.snake = snake; }
 export async function takeSnake(person) {

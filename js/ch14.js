@@ -1,14 +1,13 @@
 // 出埃及記第十四章：五幕。海邊安營 → 追趕 → 不要懼怕 → 水分開 → 海水復原
-import { Actor, DAY, DUSK2, MORN, NIGHT2, P2, R, age, behind, bg, carry, dustUp, enter, fade, field, figure, flash, glow, lampA, later, lerp, look, memphis, onUpdate, people, petals, plant, play, presence, rig, ripple, say, setMood, sunTo, tally, title, toMarker, tween, tweenEnv, until, veil, wait, wind } from './kit.js';
+import { Actor, DAY, DUSK2, MORN, NIGHT2, P2, R, age, behind, bg, carry, dustUp, enter, fade, field, flash, glow, lampA, later, lerp, look, memphis, onUpdate, people, petals, plant, play, presence, rig, ripple, say, setMood, sunTo, tally, title, toMarker, tween, tweenEnv, until, veil, wait, wind } from './kit.js';
 import { courtroom } from './egypt.js';
-import { faceEveryone, israelites, nameTag, portraitScale, procession, showName, skyHeight, tremble, walkTo } from './troupe.js';
+import { faceEveryone, israelites, nameTag, procession, showName, skyHeight, tremble, vision, walkTo } from './troupe.js';
 import { giveStaff, pillar } from './signs.js';
 import { chariots, darkVeil, eastWind, loseWheel, seaBed, seaShore } from './redsea.js';
 
 const DESERT_DAY = { ...DAY, top: '#5c98d0', mid: '#e4d0a4', bot: '#fce4b4', fog: '#e4cc9c' };
 const SEASIDE_DUSK = { ...DUSK2, hemiI: 1.05, keyI: 1.1, deep: '#1c2c54', shallow: '#8c6c8c' };
 const SEA_NIGHT = { ...NIGHT2, stars: 1.2, hemiI: 0.82, keyI: 0.7, deep: '#081c38', shallow: '#2c5480' };
-const vision = (list, centre, height, colour = '#ffe2a0') => { const scale = portraitScale(), shapes = list.map(([art, offset, size = 1]) => figure(art, centre + offset * scale, height, -3.1, { k: size * (scale + 0.12), color: colour })); shapes.show = (gap = 0.14) => shapes.forEach((shape, index) => later(index * gap, () => bg(shape.form(0.8)))); shapes.hide = (seconds = 1.2) => shapes.forEach(shape => bg(shape.fade(seconds))); return shapes; };
 const tents = positions => positions.forEach(([x, kind], index) => new Actor('tent:' + kind, x, -0.9 - (index % 2) * 0.3, { scale: 0.86 }));
 
 // ═════════ 一　海邊安營 ═════════

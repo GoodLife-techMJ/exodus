@@ -1,11 +1,10 @@
 // 出埃及記第十二章：六幕。羊羔 → 無酵餅 → 門楣上的血 → 那一夜 → 從蘭塞起行 → 同歸一例
-import { Actor, DUSK2, MORN, NIGHT2, age, bg, carry, enter, fade, field, figure, fire, fly, gather, glint, glow, later, look, memphis, moonTo, people, plant, play, presence, release, say, setMood, stage, sunTo, tally, title, toMarker, tween, tweenEnv, until } from './kit.js';
+import { Actor, DUSK2, MORN, NIGHT2, age, bg, carry, enter, fade, field, fire, fly, gather, glint, glow, later, look, memphis, moonTo, people, plant, play, presence, release, say, setMood, stage, sunTo, tally, title, toMarker, tween, tweenEnv, until } from './kit.js';
 import { PALACE_NIGHT, courtroom, humbleRoom } from './egypt.js';
-import { faceEveryone, israelites, nameTag, portraitScale, procession, showName, skyHeight, tremble, walkTo, weep } from './troupe.js';
+import { faceEveryone, israelites, nameTag, procession, showName, skyHeight, tremble, vision, walkTo, weep } from './troupe.js';
 import { giveStaff } from './signs.js';
 
 const TWILIGHT = { ...DUSK2, hemiI: 1.05, keyI: 1.1 }, DEEP_NIGHT = { ...NIGHT2, hemiI: 0.8, keyI: 0.7, stars: 1.2 };
-const vision = (list, centre, height, colour = '#ffe2a0') => { const scale = portraitScale(), shapes = list.map(([art, offset, size = 1]) => figure(art, centre + offset * scale, height, -3.1, { k: size * (scale + 0.12), color: colour })); shapes.show = (gap = 0.14) => shapes.forEach((shape, index) => later(index * gap, () => bg(shape.form(0.8)))); shapes.hide = (seconds = 1.2) => shapes.forEach(shape => bg(shape.fade(seconds))); return shapes; };
 // 以色列人的一排房子：每一家一個門
 function streetOfDoors(environment = {}, { marked = false } = {}) {
   field({ ...DUSK2, ...environment }, { x0: -34, w: 110, hill: 0.3, n: 420, fl: 0.05, cr: 0, sun: null }); plant([[-9, -5.4, 'palm'], [33, -5.4, 'olive']]); return [4, 12, 20].map(x => new Actor(marked ? 'doorway:marked' : 'doorway', x, -3.9, { scale: 1 }));

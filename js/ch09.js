@@ -1,15 +1,13 @@
 // 出埃及記第九章：五幕。牲畜 → 爐灰 → 到明天 → 冰雹 → 舉手禱告
 import { Actor, Beast, DAY, NIGHT2, P, R, bg, carry, dustUp, enter, fade, field, figure, fire, flash, glint, herd, later, look, memphis, people, petals, plant, play, presence, release, rig, say, setMood, sunTo, title, toMarker, tween, tweenEnv, until, wait } from './kit.js';
 import { GREEN_DAY, PALACE_MORNING, PALACE_NIGHT, courtroom } from './egypt.js';
-import { faceEveryone, israelites, portraitScale, skyHeight, tremble, walkTo } from './troupe.js';
+import { faceEveryone, israelites, portraitScale, skyHeight, tremble, vision, walkTo } from './troupe.js';
 import { giveStaff } from './signs.js';
 import { hailstorm } from './plagues.js';
 
 const HAZY_DAY = { ...DAY, top: '#7ca0b8', mid: '#e4d0a4', bot: '#fce0b0', fog: '#e0cc9c' };
 const STORM = { top: '#161c30', mid: '#343c50', bot: '#5c5c68', fog: '#3c4454', hemi: '#8c9cc0', key: '#b0c0e0', hemiI: 0.95, keyI: 0.7 };
 const herdOf = list => list.map(([kind, x, z = -1.6, faceLeft = false]) => new Beast(kind, x, z, { flip: faceLeft }));
-// 天上出現的畫面：一排小圖，跟著經文一個一個出來
-const vision = (list, centre, height, colour = '#ffe2a0') => { const scale = portraitScale(), shapes = list.map(([art, offset, size = 1]) => figure(art, centre + offset * scale, height, -3.2, { k: size * (scale + 0.12), color: colour })); shapes.show = (gap = 0.14) => shapes.forEach((shape, index) => later(index * gap, () => bg(shape.form(0.8)))); shapes.hide = (seconds = 1.2) => shapes.forEach(shape => bg(shape.fade(seconds))); return shapes; };
 // 倒下的牲畜：伏在地上，顏色暗下去
 const layDown = animal => bg(tween(1.2, t => { animal.a.mesh.scale.y = 1 - 0.42 * t; animal.a.u.uTint.value.setRGB(-0.05 * t, -0.05 * t, -0.03 * t); }));
 function egyptianFields(environment = {}, options = {}) { field({ ...HAZY_DAY, ...environment }, { x0: -34, w: 110, hill: 0.3, n: 420, fl: 0.05, cr: 0.3, sun: [-0.18, 0.3], ...options }); plant([[-9, -5.4, 'palm'], [23, -5.6, 'palm'], [36, -5.4, 'olive']]); }

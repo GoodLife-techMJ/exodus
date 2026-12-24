@@ -1,12 +1,11 @@
 // 出埃及記第十章：五幕。到幾時呢 → 要去的是誰 → 東風 → 西風 → 黑暗
-import { Actor, DAWN, DAY, MORN, NIGHT2, NIGHTFALL, P, P2, R, age, bg, enter, fade, field, figure, herd, later, look, memphis, moonTo, onUpdate, people, plant, play, presence, rig, say, setMood, sunTo, tally, title, toMarker, tween, tweenEnv, until, wait } from './kit.js';
+import { Actor, DAWN, DAY, MORN, NIGHT2, NIGHTFALL, P, P2, R, age, bg, enter, fade, field, herd, later, look, memphis, moonTo, onUpdate, people, plant, play, presence, rig, say, setMood, sunTo, tally, title, toMarker, tween, tweenEnv, until, wait } from './kit.js';
 import { PALACE_DUSK, PALACE_MORNING, PALACE_NIGHT, courtroom, humbleRoom } from './egypt.js';
-import { faceEveryone, israelites, portraitScale, showName, skyHeight, tremble, walkTo } from './troupe.js';
+import { faceEveryone, israelites, showName, skyHeight, tremble, vision, walkTo } from './troupe.js';
 import { giveStaff } from './signs.js';
 import { darkness, locusts } from './plagues.js';
 
 const HAZY_DAY = { ...DAY, top: '#7ca0b8', mid: '#e4d0a4', bot: '#fce0b0', fog: '#e0cc9c' };
-const vision = (list, centre, height, colour = '#ffe2a0') => { const scale = portraitScale(), shapes = list.map(([art, offset, size = 1]) => figure(art, centre + offset * scale, height, -2.9, { k: size * (scale + 0.12), color: colour })); shapes.show = (gap = 0.14) => shapes.forEach((shape, index) => later(index * gap, () => bg(shape.form(0.8)))); shapes.hide = (seconds = 1.2) => shapes.forEach(shape => bg(shape.fade(seconds))); return shapes; };
 // 冰雹以後剩下的田：樹還有葉子，麥子還小
 function survivingFields(environment = {}) {
   field({ ...HAZY_DAY, ...environment }, { x0: -34, w: 110, hill: 0.3, n: 420, fl: 0.05, cr: 0.3, sun: [-0.18, 0.3] }); plant([[-9, -5.4, 'palm'], [36, -5.4, 'palm']]);

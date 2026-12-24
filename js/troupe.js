@@ -1,5 +1,5 @@
 // 人群的調度：叫名字、走位、整排的動作。每一章都會用到
-import { Beast, P, P2, R, above, bg, carry, herd, later, onUpdate, people, rig, talk, tween, wait } from './kit.js';
+import { Beast, P, P2, R, above, bg, carry, figure, herd, later, onUpdate, people, rig, talk, tween, wait } from './kit.js';
 
 export const showName = (tag, seconds = 2) => { tag.on = true; later(seconds, () => tag.on = false); };
 export const nameTag = (person, name, height = 2.35) => talk(name, above(person.p, height));
@@ -31,3 +31,11 @@ export function procession(count, { speed = 1.5, width = 24, z = -1.2, spread = 
   const wrap = position => { const over = position.x - (rig.x + width / 2 + 1); if (over > 0) position.x -= width + 2; };
   onUpdate(() => { if (!march.walking) return; crowd.forEach(person => { wrap(person.p); person.rest = ['side', false]; person.to = { x: person.p.x + 4, z: person.p.z }; }); herd.forEach(animal => { wrap(animal.p); animal.to = [animal.p.x + 4, animal.p.z]; }); }); return march;
 }
+
+// 天上出現的畫面：一排小圖，跟著經文出來。list 是 [圖, 離中心多遠, 大小]
+export function vision(list, centre, height, colour = '#ffe2a0', z = -3.1) {
+  const scale = portraitScale(), shapes = list.map(([art, offset, size = 1]) => figure(art, centre + offset * scale, height, z, { k: size * (scale + 0.12), color: colour }));
+  shapes.show = (gap = 0.14) => shapes.forEach((shape, index) => later(index * gap, () => bg(shape.form(0.8)))); shapes.hide = (seconds = 1.2) => shapes.forEach(shape => bg(shape.fade(seconds))); return shapes;
+}
+// 固定在一個地方的名牌（地名、天上的畫面）
+export const labelAt = (text, x, y, z = -3) => talk(text, position => position.set(x, y, z));

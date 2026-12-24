@@ -1,9 +1,8 @@
 // 出埃及記第十一章：兩幕。再一樣的災殃 → 約到半夜
 import { Actor, DUSK2, NIGHT2, bg, enter, fade, field, figure, fly, later, look, memphis, people, plant, play, presence, say, setMood, title, toMarker, tween, wait } from './kit.js';
 import { courtroom } from './egypt.js';
-import { faceEveryone, israelites, portraitScale, skyHeight, tremble, walkTo } from './troupe.js';
+import { faceEveryone, israelites, portraitScale, skyHeight, tremble, vision, walkTo } from './troupe.js';
 
-const vision = (list, centre, height, colour = '#ffe2a0') => { const scale = portraitScale(), shapes = list.map(([art, offset, size = 1]) => figure(art, centre + offset * scale, height, -2.9, { k: size * (scale + 0.12), color: colour })); shapes.show = (gap = 0.14) => shapes.forEach((shape, index) => later(index * gap, () => bg(shape.form(0.8)))); shapes.hide = (seconds = 1.2) => shapes.forEach(shape => bg(shape.fade(seconds))); return shapes; };
 
 // ═════════ 一　再一樣的災殃 ═════════
 async function oneMorePlague() {

@@ -13,4 +13,9 @@ export const WHERE = {
   '13-1': 'shur', '13-1-1': 'shur', '13-1-2': 'shur', '13-2': 'canaan', '13-3': 'paran', '13-3-1': 'paran', '13-4': 'arabia',
   '14-1': 'arabia', '14-1-1': 'redsea', '14-2-1': 'memphis', '14-2-2': 'shur', '14-3': 'redsea', '14-4': 'redsea', '14-4-1': 'seabed', '14-5': 'seabed', '14-5-1': 'redsea',
   '15-1': 'redsea', '15-2': 'moabhills', '15-2-1': 'moriah', '15-3': 'redsea', '15-4': 'shur', '15-4-1': 'shur', '15-5': 'elim',
+  '16-1': 'wadi', '16-1-1': 'wadi', '16-2': 'wadi', '16-2-1': 'wadi', '16-3': 'wadi', '16-3-1': 'wadi', '16-4': 'wadi', '16-4-1': 'wadi', '16-5': 'wadi', '16-5-2': 'canaan',
+  '17-1': 'seir', '17-1-1': 'seir', '17-2': 'horeb', '17-3': 'moabhills', '17-4': 'seir',
+  '18-1': 'midian', '18-1-1': 'horeb', '18-2-1': 'horeb', '18-3': 'horeb', '18-4': 'horeb', '18-4-1': 'midian',
+  '19-1': 'arabia', '19-1-1': 'sinai', '19-2': 'sinai', '19-3': 'sinai', '19-3-1': 'sinai', '19-4': 'sinai', '19-5': 'sinai', '19-5-1': 'sinai', '19-5-2': 'sinai',
+  '20-1': 'sinai', '20-2': 'sinai', '20-2-1': 'canaan', '20-3': 'canaan', '20-4': 'sinai', '20-5': 'sinai',
 };

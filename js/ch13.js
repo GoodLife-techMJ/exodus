@@ -1,10 +1,9 @@
 // 出埃及記第十三章：四幕。記念這日 → 頭生的 → 約瑟的骸骨 → 雲柱火柱
 import { Actor, Beast, DAY, DUSK2, MORN, NIGHT2, P2, age, bg, enter, fade, field, figure, fire, glint, glow, groundAt, lampA, later, look, onUpdate, people, petals, plant, play, presence, rig, say, setMood, sunTo, tally, title, toMarker, tweenEnv, until } from './kit.js';
-import { faceEveryone, israelites, nameTag, portraitScale, procession, showName, skyHeight, walkTo } from './troupe.js';
+import { faceEveryone, israelites, nameTag, portraitScale, procession, showName, skyHeight, vision, walkTo } from './troupe.js';
 import { giveStaff, pillar } from './signs.js';
 
 const DESERT_DAY = { ...DAY, top: '#5c98d0', mid: '#e4d0a4', bot: '#fce4b4', fog: '#e4cc9c' };
-const vision = (list, centre, height, colour = '#ffe2a0') => { const scale = portraitScale(), shapes = list.map(([art, offset, size = 1]) => figure(art, centre + offset * scale, height, -3.1, { k: size * (scale + 0.12), color: colour })); shapes.show = (gap = 0.14) => shapes.forEach((shape, index) => later(index * gap, () => bg(shape.form(0.8)))); shapes.hide = (seconds = 1.2) => shapes.forEach(shape => bg(shape.fade(seconds))); return shapes; };
 // 疏割的營：曠野邊上的帳棚
 function campAtSuccoth(environment = {}, options = {}) { field({ ...DESERT_DAY, ...environment }, { x0: -34, w: 110, hill: 0.8, n: 160, fl: 0, cr: 0, sun: [-0.2, 0.28], ...options }); plant([[-10, -5.4, 'olive'], [29, -5.6, 'olive'], [-15, 5.8, 'rock:1', 0.6], [34, 5.8, 'rock:1', 0.5]]); [[3, 1], [16.4, 2], [23, 1]].forEach(([x, kind]) => new Actor('tent:' + kind, x, -4.7, { scale: 0.94 })); }
 

@@ -56,6 +56,7 @@ export function play(k) {
   else if (k === 'pop') tone(mtof(72 + R() * 14), t, 0.5, 0.05);
   else if (k === 'rumble') { hiss(t, 6, 2.2, 60, 140, 'lowpass', 0.3); hiss(t + 0.3, 5, 0.7, 700, 1800, 'bandpass', 0.4); tone(38, t, 5, 0.5); }
   else if (k === 'rise') { hiss(t, 4.5, 0.9, 260, 3200, 'bandpass', 0.5); [48, 55, 60, 64, 67, 72].forEach((m, i) => tone(mtof(m), t + i * 0.32, 3.4, 0.05)); }
+  else if (k === 'horn') { [[45, 0.2], [52, 0.13], [57, 0.1], [64, 0.05], [69, 0.03]].forEach(([m, v]) => { tone(mtof(m), t, 4.6, v); tone(mtof(m) * 1.004, t + 0.05, 4.4, v * 0.6); }); tone(mtof(40), t, 0.7, 0.16); }
   else if (k === 'wind') { hiss(t, 5.5, 1.5, 320, 1100, 'bandpass', 0.4); hiss(t + 0.8, 4, 0.8, 900, 420, 'bandpass', 0.35); }
   else if (k === 'crack') { hiss(t, 0.3, 1.6, 3200, 700, 'bandpass', 0.004); tone(92, t, 0.35, 0.2); }
   else if (k === 'splash') { hiss(t, 1.1, 1, 2400, 500, 'bandpass', 0.06); }

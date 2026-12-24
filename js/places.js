@@ -111,6 +111,7 @@ export const PLACES = {
   nile: { g: null, floor: null, far: [L('nileA', -96, -3, 3.4, 0.26)], cl: 'c', mul: {} },
   arabia: { g: 'red', hill: 1, floor: 'dirt', far: [L('redB', -108, -7, 4.4, 0.34), L('redA', -78, -7, 3.4, 0.1)], cl: 'b', tree: { olive: 'veg:acacia', palm: 'tree:palm' }, bush: 'broom', rock: 'red', mul: { mid: [1.06, 0.9, 0.86], bot: [1.06, 0.92, 0.8] } },
   // ── 出埃及記新增的地方 ──
+  sinai: { g: 'red', hill: 0.3, floor: 'dirt', far: [L('sinaiB', -112, -7, 4.6, 0.44)], cl: 'b', rock: 'red', bush: 'thistle', tree: { olive: 'veg:acacia', fig: 'veg:tamarisk' }, mul: { top: [0.86, 0.92, 1.08], mid: [1.04, 0.94, 0.9] } },
   redsea: { g: 'negev', hill: 0, floor: 'dirt', far: [L('sinaiB', -112, -4, 4.4, 0.4)], cl: 'c', rock: 'red', bush: 'broom', tree: { olive: 'veg:tamarisk', fig: 'veg:tamarisk' } },
   seabed: { g: 'judea', hill: 0, floor: 'dirt', far: [], cl: 'c', rock: 'lime', mul: { top: [0.8, 0.92, 1.16], mid: [0.84, 0.94, 1.1] } },
   elim: { g: 'marsh', hill: 0.3, floor: 'grass', far: [L('duneB', -106, -5, 3.6, 0.34), L('palmA', -72, -3, 2.6, 0.12)], cl: 'puff', rock: 'red', bush: 'broom' },
