@@ -22,4 +22,11 @@ export const WHERE = {
   '22-1': 'negevfield', '22-1-1': 'shechem', '22-1-2': 'fields', '22-2': 'adullam', '22-2-1': 'salem', '22-2-2': 'mizpah', '22-2-3': 'atad', '22-3': 'sinai', '22-4': 'ephrath', '22-5': 'upland',
   '23-1': 'salem', '23-1-1': 'hunt', '23-1-2': 'salem', '23-2': 'gerar', '23-2-1': 'mamre', '23-3': 'jordan', '23-3-1': 'wheat', '23-3-2': 'autumn', '23-3-3': 'judea', '23-4': 'paran', '23-4-1': 'canaan', '23-5': 'ridge', '23-5-2': 'sinai',
   '24-1': 'sinai', '24-1-1': 'sinai', '24-2': 'sinai', '24-2-1': 'sinai', '24-3': 'sinai', '24-3-1': 'sinai', '24-4': 'sinai', '24-5': 'sinai',
+  '25-1': 'sinai', '25-1-1': 'sinai', '25-1-2': 'dust', '25-2': 'dust', '25-3': 'atad', '25-4': 'shur', '25-5': 'nod',
+  '26-1': 'arabia', '26-2': 'paran', '26-2-1': 'paran', '26-3': 'negev', '26-4': 'judea', '26-5': 'arabia',
+  '27-1': 'moabhills', '27-2': 'sinai', '27-2-1': 'sinai', '27-3': 'upland', '27-3-1': 'sinai',
+  '28-1': 'sinai', '28-2': 'nod', '28-3': 'dust', '28-3-1': 'sinai', '28-4': 'sinai', '28-4-1': 'wadi', '28-4-2': 'sinai', '28-5': 'moabhills', '28-5-1': 'sinai',
+  '29-1': 'sinai', '29-2': 'sinai', '29-3': 'sinai', '29-3-1': 'sinai', '29-4': 'sinai', '29-5': 'sinai', '29-5-1': 'sinai',
+  '30-1': 'arabia', '30-1-1': 'sinai', '30-2': 'wadi', '30-3': 'elim', '30-3-1': 'sinai', '30-4': 'hebron', '30-4-1': 'seir', '30-4-2': 'midian', '30-5-1': 'sinai',
+  '31-1': 'sinai', '31-2': 'sinai', '31-2-1': 'paran', '31-2-2': 'canaan', '31-3': 'sinai',
 };

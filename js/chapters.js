@@ -1,6 +1,7 @@
 // 章節登記表（由 tools/build.py 產生）：一章 = 一份經文檔 scriptureNN.js ＋ 一份劇本檔 chNN.js
 import './cast.js';
 import './props.js';
+import './vessels.js';
 import * as text1 from './scripture01.js';
 import { SCENES as scenes1 } from './ch01.js';
 import * as text2 from './scripture02.js';
@@ -49,6 +50,20 @@ import * as text23 from './scripture23.js';
 import { SCENES as scenes23 } from './ch23.js';
 import * as text24 from './scripture24.js';
 import { SCENES as scenes24 } from './ch24.js';
+import * as text25 from './scripture25.js';
+import { SCENES as scenes25 } from './ch25.js';
+import * as text26 from './scripture26.js';
+import { SCENES as scenes26 } from './ch26.js';
+import * as text27 from './scripture27.js';
+import { SCENES as scenes27 } from './ch27.js';
+import * as text28 from './scripture28.js';
+import { SCENES as scenes28 } from './ch28.js';
+import * as text29 from './scripture29.js';
+import { SCENES as scenes29 } from './ch29.js';
+import * as text30 from './scripture30.js';
+import { SCENES as scenes30 } from './ch30.js';
+import * as text31 from './scripture31.js';
+import { SCENES as scenes31 } from './ch31.js';
 import { G, abortAll, bg, flash, tweenEnv } from './engine.js';
 import { S, wipeUI } from './story.js';
 import { BLUE, open } from './stagecraft.js';
@@ -80,6 +95,13 @@ export const CHAPTERS = [
   makeChapter(text22, scenes22),
   makeChapter(text23, scenes23),
   makeChapter(text24, scenes24),
+  makeChapter(text25, scenes25),
+  makeChapter(text26, scenes26),
+  makeChapter(text27, scenes27),
+  makeChapter(text28, scenes28),
+  makeChapter(text29, scenes29),
+  makeChapter(text30, scenes30),
+  makeChapter(text31, scenes31),
 ];
 export const chapter = number => CHAPTERS.find(item => item.num === number);
 

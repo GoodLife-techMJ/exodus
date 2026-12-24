@@ -2,6 +2,7 @@
 import { Actor, DUSK2, G, GOLD, Glows, NIGHT2, P2, age, baby, bg, camTo, cart, dustUp, enter, fade, field, figure, fit, fly, gather, glint, glow, lampV, later, look, people, petals, plant, play, presence, rig, say, setMood, sunTo, tally, title, toMarker, tween, tweenEnv, until, vanish, view, wait } from './kit.js';
 import { GREEN_DAY, PALACE_NIGHT, WORK_DAY, buildingSite, humbleRoom, labourers, nileBank, overseers, throneHall } from './egypt.js';
 import { faceEveryone, israelites, nameTag, portraitScale, showName, skyHeight, tremble, walkTo, weep } from './troupe.js';
+import { SONS } from './priests.js';
 
 // ═════════ 一　雅各的眾子 ═════════
 async function sonsOfJacob() {
